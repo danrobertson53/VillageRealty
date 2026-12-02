@@ -9,17 +9,27 @@
 :root{--navy:#0a2540;--gold:#d4af37;--ink:#1f1b18;--muted:#5a5551;--line:#eaeaea;--bg:#f8f9fa}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
-header{border-bottom:1px solid var(--line);padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+/* Header = one left-aligned stack (Dan, Dec 1, 2026: the wordmark sat on the left edge while the name line right-aligned itself on wrap, so the block read crooked at phone width). Wordmark, agent line, and contact line all share the left edge at every width; the contact line wraps inside the block instead of shifting the axis. */
+header{border-bottom:1px solid var(--line);padding:18px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left}
 .brand{font-family:Georgia,'Times New Roman',serif;font-size:1.5rem;font-weight:700;color:var(--navy)}
 .brand span{color:var(--gold)}
-header .contact{font-size:.9rem;color:var(--muted);text-align:right}
+header .contact{font-size:.9rem;color:var(--muted);text-align:left;line-height:1.5;max-width:100%}
 header .contact a{color:var(--navy);font-weight:600}
+header .contact .reach{overflow-wrap:anywhere}
 main{max-width:860px;margin:0 auto;padding:36px 24px 60px}
 .accent{height:4px;width:60px;background:var(--gold);margin-bottom:18px}
 h1{font-family:Georgia,serif;color:var(--navy);font-size:2rem;line-height:1.25;margin-bottom:10px}
 .intro{color:var(--muted);margin-bottom:28px}
 .card{border:1px solid var(--line);border-radius:12px;margin-bottom:20px;background:#fff;overflow:hidden;box-shadow:0 1px 4px rgba(10,37,64,.08)}
 .card .photo{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--bg)}
+.gallery{position:relative;overflow:hidden;background:var(--bg)}
+.g-track{display:flex;transition:transform .35s ease}
+.g-track .photo{flex:0 0 100%;width:100%}
+.g-btn{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--navy);font-size:1.35rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.g-prev{left:10px}
+.g-next{right:10px}
+.g-count{position:absolute;right:10px;bottom:10px;background:rgba(5,22,38,.78);color:#fff;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:999px}
+@media (prefers-reduced-motion: reduce){.g-track{transition:none}}
 .card-body{padding:18px 20px 20px}
 .card h3{font-family:Georgia,serif;color:var(--navy);font-size:1.3rem;line-height:1.3}
 .card .meta{font-weight:600;margin-top:2px;font-size:1.05rem}
@@ -31,7 +41,8 @@ h1{font-family:Georgia,serif;color:var(--navy);font-size:2rem;line-height:1.25;m
 .fact{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
 .fact-num{display:block;font-weight:700;color:var(--navy);font-size:.95rem;line-height:1.25}
 .fact-label{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
-.details{display:inline-block;margin-top:12px;color:var(--navy);font-weight:600}
+.actions a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.btn-zillow{border-color:var(--line);color:var(--muted);background:#fff;font-size:.92rem;padding:10px 14px}
 .verdict-mark{margin-top:10px;font-weight:700;color:var(--navy)}
 .actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
 .btn{padding:10px 20px;border-radius:4px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;cursor:pointer;font-size:1rem}
@@ -66,7 +77,7 @@ footer a{color:#a0aec0}
 <body>
 <header>
   <div class="brand">Village <span>Realty</span></div>
-  <div class="contact">Dan Robertson · Village Realty<br><a href="tel:+16038018822">603-801-8822</a> · <a href="mailto:dan@village-realestate.com">dan@village-realestate.com</a></div>
+  <div class="contact"><div>Dan Robertson · Village Realty</div><div class="reach"><a href="tel:+16038018822">603-801-8822</a> · <a href="mailto:dan@village-realestate.com">dan@village-realestate.com</a></div></div>
 </header>
 <main>
   <div class="accent"></div>
@@ -80,13 +91,13 @@ footer a{color:#a0aec0}
   <p class="note">HAS AN IN-LAW APARTMENT: 2 bedrooms plus an in-law apartment (3rd bedroom) in the lower level — strongest ADU match</p>
   <p class="badges"><span class="badge">Active</span><span class="badge badge-adu">ADU / in-law fit</span></p>
   <div class="facts"><div class="fact"><span class="fact-num">1,850</span><span class="fact-label">Sq ft</span></div><div class="fact"><span class="fact-num">0.17 acres / 7,405 sq ft</span><span class="fact-label">Lot</span></div><div class="fact"><span class="fact-num">1978</span><span class="fact-label">Year built</span></div><div class="fact"><span class="fact-num">Single Family</span><span class="fact-label">Type</span></div><div class="fact"><span class="fact-num">Garage No; Driveway, 5 spaces</span><span class="fact-label">Garage / parking</span></div><div class="fact"><span class="fact-num">Oil, Baseboard</span><span class="fact-label">Heating</span></div></div>
-  <a class="details" href="https://www.zillow.com/homes/324-Hazelton-Ave-Manchester-NH-03102_rb/" target="_blank" rel="noreferrer">View full details &amp; photos ↗</a>
   <p class="verdict-mark" hidden></p>
   <div class="actions">
     <button type="button" class="btn btn-interested" data-verdict="interested">Interested</button>
     <button type="button" class="btn btn-pass" data-verdict="not_for_us">Not for us</button>
     <button type="button" class="btn btn-undo" data-verdict="none" hidden>Undo</button>
     <button type="button" class="btn btn-calc" aria-expanded="false">See the numbers</button>
+    <a class="btn btn-zillow" href="https://www.zillow.com/homes/324-Hazelton-Ave-Manchester-NH-03102_rb/" target="_blank" rel="noreferrer">View on Zillow</a>
   </div>
   <div class="calc" hidden>
     <p class="calc-title">What this home could look like — 30-year FHA, 3.5% down</p>
@@ -136,13 +147,13 @@ footer a{color:#a0aec0}
   <p class="note">Mostly finished basement with additional 3/4 bath and several rooms — in-law conversion potential</p>
   <p class="badges"><span class="badge">Active</span><span class="badge badge-adu">ADU / in-law fit</span></p>
   
-  <a class="details" href="https://www.zillow.com/homes/19-Westminster-St-Manchester-NH-03102_rb/" target="_blank" rel="noreferrer">View full details &amp; photos ↗</a>
   <p class="verdict-mark" hidden></p>
   <div class="actions">
     <button type="button" class="btn btn-interested" data-verdict="interested">Interested</button>
     <button type="button" class="btn btn-pass" data-verdict="not_for_us">Not for us</button>
     <button type="button" class="btn btn-undo" data-verdict="none" hidden>Undo</button>
     <button type="button" class="btn btn-calc" aria-expanded="false">See the numbers</button>
+    <a class="btn btn-zillow" href="https://www.zillow.com/homes/19-Westminster-St-Manchester-NH-03102_rb/" target="_blank" rel="noreferrer">View on Zillow</a>
   </div>
   <div class="calc" hidden>
     <p class="calc-title">What this home could look like — 30-year FHA, 3.5% down</p>
@@ -192,13 +203,13 @@ footer a{color:#a0aec0}
   <p class="note">Walk-out basement with two finished rooms and a shower — bonus living space potential</p>
   <p class="badges"><span class="badge">Active</span></p>
   <div class="facts"><div class="fact"><span class="fact-num">1,512</span><span class="fact-label">Sq ft</span></div><div class="fact"><span class="fact-num">0.12 acres / 5,227 sq ft</span><span class="fact-label">Lot</span></div><div class="fact"><span class="fact-num">1960</span><span class="fact-label">Year built</span></div><div class="fact"><span class="fact-num">Single Family</span><span class="fact-label">Type</span></div><div class="fact"><span class="fact-num">Garage No; Driveway, Off Street, 3 spaces</span><span class="fact-label">Garage / parking</span></div><div class="fact"><span class="fact-num">Natural Gas, Boiler</span><span class="fact-label">Heating</span></div></div>
-  <a class="details" href="https://www.zillow.com/homes/179-Alsace-St-Manchester-NH-03104_rb/" target="_blank" rel="noreferrer">View full details &amp; photos ↗</a>
   <p class="verdict-mark" hidden></p>
   <div class="actions">
     <button type="button" class="btn btn-interested" data-verdict="interested">Interested</button>
     <button type="button" class="btn btn-pass" data-verdict="not_for_us">Not for us</button>
     <button type="button" class="btn btn-undo" data-verdict="none" hidden>Undo</button>
     <button type="button" class="btn btn-calc" aria-expanded="false">See the numbers</button>
+    <a class="btn btn-zillow" href="https://www.zillow.com/homes/179-Alsace-St-Manchester-NH-03104_rb/" target="_blank" rel="noreferrer">View on Zillow</a>
   </div>
   <div class="calc" hidden>
     <p class="calc-title">What this home could look like — 30-year FHA, 3.5% down</p>
@@ -248,13 +259,13 @@ footer a{color:#a0aec0}
   <p class="note">Fully finished basement with half bath and laundry — teen-suite / in-law potential</p>
   <p class="badges"><span class="badge">Active</span><span class="badge badge-adu">ADU / in-law fit</span></p>
   <div class="facts"><div class="fact"><span class="fact-num">1,613</span><span class="fact-label">Sq ft</span></div><div class="fact"><span class="fact-num">0.18 acres / 7,841 sq ft</span><span class="fact-label">Lot</span></div><div class="fact"><span class="fact-num">1992</span><span class="fact-label">Year built</span></div><div class="fact"><span class="fact-num">Single Family (Ranch)</span><span class="fact-label">Type</span></div><div class="fact"><span class="fact-num">Garage No; Driveway Paved</span><span class="fact-label">Garage / parking</span></div><div class="fact"><span class="fact-num">Natural Gas, Hot Water</span><span class="fact-label">Heating</span></div></div>
-  <a class="details" href="https://www.zillow.com/homes/67-Gantry-St-Manchester-NH-03103_rb/" target="_blank" rel="noreferrer">View full details &amp; photos ↗</a>
   <p class="verdict-mark" hidden></p>
   <div class="actions">
     <button type="button" class="btn btn-interested" data-verdict="interested">Interested</button>
     <button type="button" class="btn btn-pass" data-verdict="not_for_us">Not for us</button>
     <button type="button" class="btn btn-undo" data-verdict="none" hidden>Undo</button>
     <button type="button" class="btn btn-calc" aria-expanded="false">See the numbers</button>
+    <a class="btn btn-zillow" href="https://www.zillow.com/homes/67-Gantry-St-Manchester-NH-03103_rb/" target="_blank" rel="noreferrer">View on Zillow</a>
   </div>
   <div class="calc" hidden>
     <p class="calc-title">What this home could look like — 30-year FHA, 3.5% down</p>
@@ -304,13 +315,13 @@ footer a{color:#a0aec0}
   <p class="note">Near-miss: bedrooms and full bath on each level, walk-out lower level</p>
   <p class="badges"><span class="badge">Active</span></p>
   <div class="facts"><div class="fact"><span class="fact-num">1,820</span><span class="fact-label">Sq ft</span></div><div class="fact"><span class="fact-num">1.12 acres / 48,787 sq ft</span><span class="fact-label">Lot</span></div><div class="fact"><span class="fact-num">1977</span><span class="fact-label">Year built</span></div><div class="fact"><span class="fact-num">Single Family (Raised Ranch, Split Level)</span><span class="fact-label">Type</span></div><div class="fact"><span class="fact-num">Garage No; Driveway Paved; Deck, Outbuilding</span><span class="fact-label">Garage / parking</span></div><div class="fact"><span class="fact-num">Oil, Hot Water, Wood Stove</span><span class="fact-label">Heating</span></div></div>
-  <a class="details" href="https://www.zillow.com/homes/183-Bypass-28-Derry-NH-03038_rb/" target="_blank" rel="noreferrer">View full details &amp; photos ↗</a>
   <p class="verdict-mark" hidden></p>
   <div class="actions">
     <button type="button" class="btn btn-interested" data-verdict="interested">Interested</button>
     <button type="button" class="btn btn-pass" data-verdict="not_for_us">Not for us</button>
     <button type="button" class="btn btn-undo" data-verdict="none" hidden>Undo</button>
     <button type="button" class="btn btn-calc" aria-expanded="false">See the numbers</button>
+    <a class="btn btn-zillow" href="https://www.zillow.com/homes/183-Bypass-28-Derry-NH-03038_rb/" target="_blank" rel="noreferrer">View on Zillow</a>
   </div>
   <div class="calc" hidden>
     <p class="calc-title">What this home could look like — 30-year FHA, 3.5% down</p>
@@ -479,6 +490,47 @@ footer a{color:#a0aec0}
     panel.querySelectorAll('input').forEach(function(input){
       input.addEventListener('input',function(){recalc(card);});
     });
+  });
+  // Photo galleries (Dan, Dec 1, 2026): swipe or tap the arrows
+  // to walk a listing's full MLS photo set. No autoplay. Only
+  // the current photo and its neighbours ever load — the rest
+  // carry data-src until the client slides to them — so a page
+  // of galleries stays light. A photo that fails to load drops
+  // out and the counter re-counts what's actually there.
+  document.querySelectorAll('[data-gallery]').forEach(function(g){
+    var track=g.querySelector('.g-track');
+    var count=g.querySelector('.g-count');
+    var prev=g.querySelector('.g-prev');
+    var next=g.querySelector('.g-next');
+    var idx=0;
+    function slides(){return Array.prototype.slice.call(track.querySelectorAll('img'));}
+    function load(img){if(img&&img.getAttribute('data-src')){img.src=img.getAttribute('data-src');img.removeAttribute('data-src');}}
+    function render(){
+      var s=slides();if(!s.length)return;
+      if(idx>s.length-1)idx=s.length-1;
+      if(idx<0)idx=0;
+      track.style.transform='translateX('+(-idx*100)+'%)';
+      var multi=s.length>1;
+      if(count){count.textContent=(idx+1)+' of '+s.length;count.style.display=multi?'':'none';}
+      if(prev)prev.style.display=multi?'':'none';
+      if(next)next.style.display=multi?'':'none';
+      load(s[idx]);load(s[idx+1]);load(s[idx-1]);
+    }
+    if(prev)prev.addEventListener('click',function(){idx-=1;render();});
+    if(next)next.addEventListener('click',function(){idx+=1;render();});
+    var startX=null;
+    g.addEventListener('touchstart',function(e){startX=e.changedTouches[0].clientX;},{passive:true});
+    g.addEventListener('touchend',function(e){
+      if(startX===null)return;
+      var dx=e.changedTouches[0].clientX-startX;startX=null;
+      if(dx<=-40){idx+=1;render();}
+      else if(dx>=40){idx-=1;render();}
+    },{passive:true});
+    track.addEventListener('error',function(e){
+      var t=e.target;
+      if(t&&t.tagName==='IMG'){t.remove();render();}
+    },true);
+    render();
   });
   syncPassedVisibility();
 })();

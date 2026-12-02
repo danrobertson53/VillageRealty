@@ -41,14 +41,15 @@ h1{font-family:Georgia,serif;color:var(--navy);font-size:2rem;line-height:1.25;m
 .fact{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
 .fact-num{display:block;font-weight:700;color:var(--navy);font-size:.95rem;line-height:1.25}
 .fact-label{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
-.actions a.btn{display:inline-flex;align-items:center;text-decoration:none}
-.btn-zillow{border-color:var(--line);color:var(--muted);background:#fff;font-size:.92rem;padding:10px 14px}
-.btn-tour{border-color:var(--line);color:var(--muted);background:#fff;font-size:.92rem;padding:10px 14px}
+.actions a.btn{text-decoration:none}
 .pill{display:inline-block;background:#eef3ee;color:var(--navy);border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:700;margin-left:8px;vertical-align:2px;white-space:nowrap}
 .desc{margin-top:12px}
 .desc-text.clamped{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .desc-btn{margin-top:4px;background:none;border:none;padding:2px 0;color:var(--navy);font-weight:700;cursor:pointer;font-size:.92rem;text-decoration:underline;min-height:0}
-.btn-more{margin-top:14px;border-color:var(--line);color:var(--navy);background:var(--bg);font-size:.92rem;padding:8px 14px}
+.btn-more{margin-top:14px;width:100%;justify-content:space-between;background:var(--bg);color:var(--navy);font-size:.95rem;padding:12px 18px;box-shadow:none}
+.btn-more::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);transition:transform .18s ease;flex:none}
+.btn-more[aria-expanded="true"]::after{transform:rotate(225deg) translateY(-2px)}
+@media (hover:hover){.btn-more:hover{background:#f0f2f3}}
 .more{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
 .more-group{margin-bottom:12px}
 .more-group:last-child{margin-bottom:2px}
@@ -58,11 +59,19 @@ h1{font-family:Georgia,serif;color:var(--navy);font-size:2rem;line-height:1.25;m
 .more-group dt{color:var(--muted);flex-shrink:0}
 .more-group dd{font-weight:600;text-align:right}
 .verdict-mark{margin-top:10px;font-weight:700;color:var(--navy)}
-.actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
-.btn{padding:10px 20px;border-radius:4px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;cursor:pointer;font-size:1rem}
-.btn-interested{background:var(--navy);color:#fff}
-.btn-undo{border-color:var(--line);color:var(--muted)}
-.btn-calc{border-color:var(--gold);color:var(--navy);background:#fdf6dd}
+/* Card buttons (restyled Dec 1, 2026 — Dan: the sharp navy-outlined boxes read "clunky"): one soft pill family — fully rounded, a comfortable 44px touch height, hairline borders and a whisper of shadow instead of hard navy outlines, and a gentle press. Interested is the one solid pill; See the numbers keeps its gold tint, now as a pill with a chevron that turns as the calculator opens; the off-page links (virtual tour, Zillow) drop to quiet ghost pills with a small ↗ so it is clear they lead away. More about this home (above) is a full-width soft bar in the same family, its chevron turning the same way. */
+.actions{margin-top:14px;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:600;cursor:pointer;font-size:.95rem;line-height:1.25;box-shadow:0 1px 3px rgba(10,37,64,.07);transition:background .15s ease,border-color .15s ease,box-shadow .15s ease,transform .1s ease}
+.btn:active{transform:scale(.97)}
+.btn-interested{background:var(--navy);border-color:var(--navy);color:#fff;padding-left:24px;padding-right:24px;box-shadow:0 3px 10px rgba(10,37,64,.25)}
+.btn-pass{border-color:#c3ccd4}
+.btn-undo{color:var(--muted);box-shadow:none}
+.btn-calc{border-color:#e3c766;background:#fdf6dd}
+.btn-calc::after{content:"";width:7px;height:7px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg) translateY(-1px);transition:transform .18s ease;flex:none}
+.btn-calc[aria-expanded="true"]::after{transform:rotate(225deg) translateY(-1px)}
+.btn-tour,.btn-zillow{color:var(--muted);font-size:.9rem;min-height:40px;padding:8px 16px;box-shadow:none}
+.btn-tour::after,.btn-zillow::after{content:"↗";font-size:.85em;line-height:1}
+@media (hover:hover){.btn-interested:hover{background:#123a5f}.btn-pass:hover,.btn-undo:hover,.btn-tour:hover,.btn-zillow:hover{border-color:#aeb9c2;background:#fbfcfd}.btn-calc:hover{background:#fbeec4}}
 .calc{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
 .calc-title{font-weight:700;color:var(--navy);margin-bottom:8px}
 .calc-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}

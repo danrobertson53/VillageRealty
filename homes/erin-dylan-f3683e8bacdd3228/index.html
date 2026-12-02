@@ -222,13 +222,6 @@ footer a{color:#a0aec0}
       });
     });
   });
-  // "See the numbers" calculator (Dan, Dec 1, 2026): all math
-  // runs here on the page — 30-year FHA, 3.5% down, upfront MIP
-  // (1.75%) financed into the loan, monthly MIP at the standard
-  // FHA annual factor for the LTV (0.55% over 95% LTV, else
-  // 0.50%), seller concessions capped at the FHA 6% limit.
-  // Every figure is an estimate with its own line — never a
-  // bare total.
   function money(n){
     var neg=n<0;var v=Math.abs(Math.round(n));
     return (neg?'-$':'$')+v.toString().replace(/B(?=(d{3})+(?!d))/g,',');
@@ -284,10 +277,6 @@ footer a{color:#a0aec0}
       input.addEventListener('input',function(){recalc(card);});
     });
   });
-  // Listing-sheet extras (Dan, Dec 1, 2026): the description's
-  // Read more unclamps the listing agent's remarks; "More about
-  // this home" opens the grouped detail sheet. Both start
-  // closed; cards without the data render neither control.
   document.querySelectorAll('.card').forEach(function(card){
     var dtext=card.querySelector('.desc-text');
     var dbtn=card.querySelector('.desc-btn');
@@ -308,12 +297,6 @@ footer a{color:#a0aec0}
       });
     }
   });
-  // Photo galleries (Dan, Dec 1, 2026): swipe or tap the arrows
-  // to walk a listing's full MLS photo set. No autoplay. Only
-  // the current photo and its neighbours ever load — the rest
-  // carry data-src until the client slides to them — so a page
-  // of galleries stays light. A photo that fails to load drops
-  // out and the counter re-counts what's actually there.
   document.querySelectorAll('[data-gallery]').forEach(function(g){
     var track=g.querySelector('.g-track');
     var count=g.querySelector('.g-count');

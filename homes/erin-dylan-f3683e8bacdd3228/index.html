@@ -93,6 +93,8 @@ h1{font-family:Georgia,serif;color:var(--navy);font-size:2rem;line-height:1.25;m
 .lines .total dd{font-weight:800;color:var(--navy);font-size:1.1rem}
 .calc-note{margin-top:10px;font-size:.85rem;color:var(--muted)}
 .conc-note{margin-top:8px;font-size:.85rem;color:var(--muted)}
+.cc-toggle{margin-top:6px;background:none;border:none;padding:2px 0;color:var(--navy);font-weight:700;cursor:pointer;font-size:.9rem;text-decoration:underline;min-height:0}
+.cc-lines{font-size:.92rem}
 #passed-section{margin-top:36px}
 #passed-section h2{font-family:Georgia,serif;color:var(--navy);font-size:1.4rem;margin-bottom:6px}
 #passed-section .sub{color:var(--muted);margin-bottom:14px}
@@ -150,9 +152,6 @@ footer a{color:#a0aec0}
       <label>Insurance / month
         <span class="in-wrap"><span class="in-prefix">$</span><input class="in-ins" type="number" inputmode="numeric" step="5" min="0" value="175"></span>
       </label>
-      <label>Closing costs (estimate)
-        <span class="in-wrap"><span class="in-prefix">$</span><input class="in-cc" type="number" inputmode="numeric" step="100" min="0" value="8598"></span>
-      </label>
     </div>
     <div class="calc-out">
       <p class="calc-head">Estimated monthly payment</p>
@@ -169,6 +168,23 @@ footer a{color:#a0aec0}
         <div><dt>Closing costs</dt><dd class="out-cc">$0</dd></div>
         <div><dt>Seller concessions</dt><dd class="out-conc">−$0</dd></div>
         <div class="total"><dt>Estimated cash to close</dt><dd class="out-cash">$0</dd></div>
+      </dl>
+      <button type="button" class="cc-toggle" aria-expanded="false">See the closing-cost breakdown</button>
+      <dl class="lines cc-lines" hidden>
+        <div><dt>NH transfer tax (buyer's share)</dt><dd class="cc-transfer">$0</dd></div>
+        <div><dt>Lender's title policy</dt><dd class="cc-lender-title">$0</dd></div>
+        <div><dt>Owner's title policy (optional)</dt><dd class="cc-owner-title">$0</dd></div>
+        <div><dt>Appraisal (FHA)</dt><dd>$660</dd></div>
+        <div><dt>Credit report</dt><dd>$132</dd></div>
+        <div><dt>Underwriting fee</dt><dd>$1,895</dd></div>
+        <div><dt>Settlement / closing fee</dt><dd>$700</dd></div>
+        <div><dt>Title search &amp; examination</dt><dd>$250</dd></div>
+        <div><dt>Closing protection letter</dt><dd>$25</dd></div>
+        <div><dt>Recording fees</dt><dd>$165</dd></div>
+        <div><dt>Flood certification</dt><dd>$10</dd></div>
+        <div><dt>Tax service</dt><dd>$85</dd></div>
+        <div><dt>MERS registration</dt><dd>$25</dd></div>
+        <div class="total"><dt>Closing costs total</dt><dd class="cc-total">$0</dd></div>
       </dl>
       <p class="conc-note" hidden>Concessions can only cover closing costs — they can't reduce your down payment.</p>
       <p class="calc-note">Loan details: base loan <span class="out-base">$0</span> + financed upfront mortgage insurance <span class="out-ufmip">$0</span> = total loan <span class="out-loan">$0</span>. FHA caps seller concessions at 6% of the price. These are estimates to help you compare homes — talk to Dan for exact figures.</p>
@@ -215,9 +231,6 @@ footer a{color:#a0aec0}
       <label>Insurance / month
         <span class="in-wrap"><span class="in-prefix">$</span><input class="in-ins" type="number" inputmode="numeric" step="5" min="0" value="175"></span>
       </label>
-      <label>Closing costs (estimate)
-        <span class="in-wrap"><span class="in-prefix">$</span><input class="in-cc" type="number" inputmode="numeric" step="100" min="0" value="9180"></span>
-      </label>
     </div>
     <div class="calc-out">
       <p class="calc-head">Estimated monthly payment</p>
@@ -234,6 +247,23 @@ footer a{color:#a0aec0}
         <div><dt>Closing costs</dt><dd class="out-cc">$0</dd></div>
         <div><dt>Seller concessions</dt><dd class="out-conc">−$0</dd></div>
         <div class="total"><dt>Estimated cash to close</dt><dd class="out-cash">$0</dd></div>
+      </dl>
+      <button type="button" class="cc-toggle" aria-expanded="false">See the closing-cost breakdown</button>
+      <dl class="lines cc-lines" hidden>
+        <div><dt>NH transfer tax (buyer's share)</dt><dd class="cc-transfer">$0</dd></div>
+        <div><dt>Lender's title policy</dt><dd class="cc-lender-title">$0</dd></div>
+        <div><dt>Owner's title policy (optional)</dt><dd class="cc-owner-title">$0</dd></div>
+        <div><dt>Appraisal (FHA)</dt><dd>$660</dd></div>
+        <div><dt>Credit report</dt><dd>$132</dd></div>
+        <div><dt>Underwriting fee</dt><dd>$1,895</dd></div>
+        <div><dt>Settlement / closing fee</dt><dd>$700</dd></div>
+        <div><dt>Title search &amp; examination</dt><dd>$250</dd></div>
+        <div><dt>Closing protection letter</dt><dd>$25</dd></div>
+        <div><dt>Recording fees</dt><dd>$165</dd></div>
+        <div><dt>Flood certification</dt><dd>$10</dd></div>
+        <div><dt>Tax service</dt><dd>$85</dd></div>
+        <div><dt>MERS registration</dt><dd>$25</dd></div>
+        <div class="total"><dt>Closing costs total</dt><dd class="cc-total">$0</dd></div>
       </dl>
       <p class="conc-note" hidden>Concessions can only cover closing costs — they can't reduce your down payment.</p>
       <p class="calc-note">Loan details: base loan <span class="out-base">$0</span> + financed upfront mortgage insurance <span class="out-ufmip">$0</span> = total loan <span class="out-loan">$0</span>. FHA caps seller concessions at 6% of the price. These are estimates to help you compare homes — talk to Dan for exact figures.</p>
@@ -280,9 +310,6 @@ footer a{color:#a0aec0}
       <label>Insurance / month
         <span class="in-wrap"><span class="in-prefix">$</span><input class="in-ins" type="number" inputmode="numeric" step="5" min="0" value="175"></span>
       </label>
-      <label>Closing costs (estimate)
-        <span class="in-wrap"><span class="in-prefix">$</span><input class="in-cc" type="number" inputmode="numeric" step="100" min="0" value="8980"></span>
-      </label>
     </div>
     <div class="calc-out">
       <p class="calc-head">Estimated monthly payment</p>
@@ -299,6 +326,23 @@ footer a{color:#a0aec0}
         <div><dt>Closing costs</dt><dd class="out-cc">$0</dd></div>
         <div><dt>Seller concessions</dt><dd class="out-conc">−$0</dd></div>
         <div class="total"><dt>Estimated cash to close</dt><dd class="out-cash">$0</dd></div>
+      </dl>
+      <button type="button" class="cc-toggle" aria-expanded="false">See the closing-cost breakdown</button>
+      <dl class="lines cc-lines" hidden>
+        <div><dt>NH transfer tax (buyer's share)</dt><dd class="cc-transfer">$0</dd></div>
+        <div><dt>Lender's title policy</dt><dd class="cc-lender-title">$0</dd></div>
+        <div><dt>Owner's title policy (optional)</dt><dd class="cc-owner-title">$0</dd></div>
+        <div><dt>Appraisal (FHA)</dt><dd>$660</dd></div>
+        <div><dt>Credit report</dt><dd>$132</dd></div>
+        <div><dt>Underwriting fee</dt><dd>$1,895</dd></div>
+        <div><dt>Settlement / closing fee</dt><dd>$700</dd></div>
+        <div><dt>Title search &amp; examination</dt><dd>$250</dd></div>
+        <div><dt>Closing protection letter</dt><dd>$25</dd></div>
+        <div><dt>Recording fees</dt><dd>$165</dd></div>
+        <div><dt>Flood certification</dt><dd>$10</dd></div>
+        <div><dt>Tax service</dt><dd>$85</dd></div>
+        <div><dt>MERS registration</dt><dd>$25</dd></div>
+        <div class="total"><dt>Closing costs total</dt><dd class="cc-total">$0</dd></div>
       </dl>
       <p class="conc-note" hidden>Concessions can only cover closing costs — they can't reduce your down payment.</p>
       <p class="calc-note">Loan details: base loan <span class="out-base">$0</span> + financed upfront mortgage insurance <span class="out-ufmip">$0</span> = total loan <span class="out-loan">$0</span>. FHA caps seller concessions at 6% of the price. These are estimates to help you compare homes — talk to Dan for exact figures.</p>
@@ -345,9 +389,6 @@ footer a{color:#a0aec0}
       <label>Insurance / month
         <span class="in-wrap"><span class="in-prefix">$</span><input class="in-ins" type="number" inputmode="numeric" step="5" min="0" value="175"></span>
       </label>
-      <label>Closing costs (estimate)
-        <span class="in-wrap"><span class="in-prefix">$</span><input class="in-cc" type="number" inputmode="numeric" step="100" min="0" value="7980"></span>
-      </label>
     </div>
     <div class="calc-out">
       <p class="calc-head">Estimated monthly payment</p>
@@ -364,6 +405,23 @@ footer a{color:#a0aec0}
         <div><dt>Closing costs</dt><dd class="out-cc">$0</dd></div>
         <div><dt>Seller concessions</dt><dd class="out-conc">−$0</dd></div>
         <div class="total"><dt>Estimated cash to close</dt><dd class="out-cash">$0</dd></div>
+      </dl>
+      <button type="button" class="cc-toggle" aria-expanded="false">See the closing-cost breakdown</button>
+      <dl class="lines cc-lines" hidden>
+        <div><dt>NH transfer tax (buyer's share)</dt><dd class="cc-transfer">$0</dd></div>
+        <div><dt>Lender's title policy</dt><dd class="cc-lender-title">$0</dd></div>
+        <div><dt>Owner's title policy (optional)</dt><dd class="cc-owner-title">$0</dd></div>
+        <div><dt>Appraisal (FHA)</dt><dd>$660</dd></div>
+        <div><dt>Credit report</dt><dd>$132</dd></div>
+        <div><dt>Underwriting fee</dt><dd>$1,895</dd></div>
+        <div><dt>Settlement / closing fee</dt><dd>$700</dd></div>
+        <div><dt>Title search &amp; examination</dt><dd>$250</dd></div>
+        <div><dt>Closing protection letter</dt><dd>$25</dd></div>
+        <div><dt>Recording fees</dt><dd>$165</dd></div>
+        <div><dt>Flood certification</dt><dd>$10</dd></div>
+        <div><dt>Tax service</dt><dd>$85</dd></div>
+        <div><dt>MERS registration</dt><dd>$25</dd></div>
+        <div class="total"><dt>Closing costs total</dt><dd class="cc-total">$0</dd></div>
       </dl>
       <p class="conc-note" hidden>Concessions can only cover closing costs — they can't reduce your down payment.</p>
       <p class="calc-note">Loan details: base loan <span class="out-base">$0</span> + financed upfront mortgage insurance <span class="out-ufmip">$0</span> = total loan <span class="out-loan">$0</span>. FHA caps seller concessions at 6% of the price. These are estimates to help you compare homes — talk to Dan for exact figures.</p>
@@ -410,9 +468,6 @@ footer a{color:#a0aec0}
       <label>Insurance / month
         <span class="in-wrap"><span class="in-prefix">$</span><input class="in-ins" type="number" inputmode="numeric" step="5" min="0" value="175"></span>
       </label>
-      <label>Closing costs (estimate)
-        <span class="in-wrap"><span class="in-prefix">$</span><input class="in-cc" type="number" inputmode="numeric" step="100" min="0" value="9900"></span>
-      </label>
     </div>
     <div class="calc-out">
       <p class="calc-head">Estimated monthly payment</p>
@@ -429,6 +484,23 @@ footer a{color:#a0aec0}
         <div><dt>Closing costs</dt><dd class="out-cc">$0</dd></div>
         <div><dt>Seller concessions</dt><dd class="out-conc">−$0</dd></div>
         <div class="total"><dt>Estimated cash to close</dt><dd class="out-cash">$0</dd></div>
+      </dl>
+      <button type="button" class="cc-toggle" aria-expanded="false">See the closing-cost breakdown</button>
+      <dl class="lines cc-lines" hidden>
+        <div><dt>NH transfer tax (buyer's share)</dt><dd class="cc-transfer">$0</dd></div>
+        <div><dt>Lender's title policy</dt><dd class="cc-lender-title">$0</dd></div>
+        <div><dt>Owner's title policy (optional)</dt><dd class="cc-owner-title">$0</dd></div>
+        <div><dt>Appraisal (FHA)</dt><dd>$660</dd></div>
+        <div><dt>Credit report</dt><dd>$132</dd></div>
+        <div><dt>Underwriting fee</dt><dd>$1,895</dd></div>
+        <div><dt>Settlement / closing fee</dt><dd>$700</dd></div>
+        <div><dt>Title search &amp; examination</dt><dd>$250</dd></div>
+        <div><dt>Closing protection letter</dt><dd>$25</dd></div>
+        <div><dt>Recording fees</dt><dd>$165</dd></div>
+        <div><dt>Flood certification</dt><dd>$10</dd></div>
+        <div><dt>Tax service</dt><dd>$85</dd></div>
+        <div><dt>MERS registration</dt><dd>$25</dd></div>
+        <div class="total"><dt>Closing costs total</dt><dd class="cc-total">$0</dd></div>
       </dl>
       <p class="conc-note" hidden>Concessions can only cover closing costs — they can't reduce your down payment.</p>
       <p class="calc-note">Loan details: base loan <span class="out-base">$0</span> + financed upfront mortgage insurance <span class="out-ufmip">$0</span> = total loan <span class="out-loan">$0</span>. FHA caps seller concessions at 6% of the price. These are estimates to help you compare homes — talk to Dan for exact figures.</p>
@@ -475,9 +547,6 @@ footer a{color:#a0aec0}
       <label>Insurance / month
         <span class="in-wrap"><span class="in-prefix">$</span><input class="in-ins" type="number" inputmode="numeric" step="5" min="0" value="175"></span>
       </label>
-      <label>Closing costs (estimate)
-        <span class="in-wrap"><span class="in-prefix">$</span><input class="in-cc" type="number" inputmode="numeric" step="100" min="0" value="7998"></span>
-      </label>
     </div>
     <div class="calc-out">
       <p class="calc-head">Estimated monthly payment</p>
@@ -494,6 +563,23 @@ footer a{color:#a0aec0}
         <div><dt>Closing costs</dt><dd class="out-cc">$0</dd></div>
         <div><dt>Seller concessions</dt><dd class="out-conc">−$0</dd></div>
         <div class="total"><dt>Estimated cash to close</dt><dd class="out-cash">$0</dd></div>
+      </dl>
+      <button type="button" class="cc-toggle" aria-expanded="false">See the closing-cost breakdown</button>
+      <dl class="lines cc-lines" hidden>
+        <div><dt>NH transfer tax (buyer's share)</dt><dd class="cc-transfer">$0</dd></div>
+        <div><dt>Lender's title policy</dt><dd class="cc-lender-title">$0</dd></div>
+        <div><dt>Owner's title policy (optional)</dt><dd class="cc-owner-title">$0</dd></div>
+        <div><dt>Appraisal (FHA)</dt><dd>$660</dd></div>
+        <div><dt>Credit report</dt><dd>$132</dd></div>
+        <div><dt>Underwriting fee</dt><dd>$1,895</dd></div>
+        <div><dt>Settlement / closing fee</dt><dd>$700</dd></div>
+        <div><dt>Title search &amp; examination</dt><dd>$250</dd></div>
+        <div><dt>Closing protection letter</dt><dd>$25</dd></div>
+        <div><dt>Recording fees</dt><dd>$165</dd></div>
+        <div><dt>Flood certification</dt><dd>$10</dd></div>
+        <div><dt>Tax service</dt><dd>$85</dd></div>
+        <div><dt>MERS registration</dt><dd>$25</dd></div>
+        <div class="total"><dt>Closing costs total</dt><dd class="cc-total">$0</dd></div>
       </dl>
       <p class="conc-note" hidden>Concessions can only cover closing costs — they can't reduce your down payment.</p>
       <p class="calc-note">Loan details: base loan <span class="out-base">$0</span> + financed upfront mortgage insurance <span class="out-ufmip">$0</span> = total loan <span class="out-loan">$0</span>. FHA caps seller concessions at 6% of the price. These are estimates to help you compare homes — talk to Dan for exact figures.</p>
@@ -540,9 +626,6 @@ footer a{color:#a0aec0}
       <label>Insurance / month
         <span class="in-wrap"><span class="in-prefix">$</span><input class="in-ins" type="number" inputmode="numeric" step="5" min="0" value="175"></span>
       </label>
-      <label>Closing costs (estimate)
-        <span class="in-wrap"><span class="in-prefix">$</span><input class="in-cc" type="number" inputmode="numeric" step="100" min="0" value="8998"></span>
-      </label>
     </div>
     <div class="calc-out">
       <p class="calc-head">Estimated monthly payment</p>
@@ -559,6 +642,23 @@ footer a{color:#a0aec0}
         <div><dt>Closing costs</dt><dd class="out-cc">$0</dd></div>
         <div><dt>Seller concessions</dt><dd class="out-conc">−$0</dd></div>
         <div class="total"><dt>Estimated cash to close</dt><dd class="out-cash">$0</dd></div>
+      </dl>
+      <button type="button" class="cc-toggle" aria-expanded="false">See the closing-cost breakdown</button>
+      <dl class="lines cc-lines" hidden>
+        <div><dt>NH transfer tax (buyer's share)</dt><dd class="cc-transfer">$0</dd></div>
+        <div><dt>Lender's title policy</dt><dd class="cc-lender-title">$0</dd></div>
+        <div><dt>Owner's title policy (optional)</dt><dd class="cc-owner-title">$0</dd></div>
+        <div><dt>Appraisal (FHA)</dt><dd>$660</dd></div>
+        <div><dt>Credit report</dt><dd>$132</dd></div>
+        <div><dt>Underwriting fee</dt><dd>$1,895</dd></div>
+        <div><dt>Settlement / closing fee</dt><dd>$700</dd></div>
+        <div><dt>Title search &amp; examination</dt><dd>$250</dd></div>
+        <div><dt>Closing protection letter</dt><dd>$25</dd></div>
+        <div><dt>Recording fees</dt><dd>$165</dd></div>
+        <div><dt>Flood certification</dt><dd>$10</dd></div>
+        <div><dt>Tax service</dt><dd>$85</dd></div>
+        <div><dt>MERS registration</dt><dd>$25</dd></div>
+        <div class="total"><dt>Closing costs total</dt><dd class="cc-total">$0</dd></div>
       </dl>
       <p class="conc-note" hidden>Concessions can only cover closing costs — they can't reduce your down payment.</p>
       <p class="calc-note">Loan details: base loan <span class="out-base">$0</span> + financed upfront mortgage insurance <span class="out-ufmip">$0</span> = total loan <span class="out-loan">$0</span>. FHA caps seller concessions at 6% of the price. These are estimates to help you compare homes — talk to Dan for exact figures.</p>
@@ -605,9 +705,6 @@ footer a{color:#a0aec0}
       <label>Insurance / month
         <span class="in-wrap"><span class="in-prefix">$</span><input class="in-ins" type="number" inputmode="numeric" step="5" min="0" value="175"></span>
       </label>
-      <label>Closing costs (estimate)
-        <span class="in-wrap"><span class="in-prefix">$</span><input class="in-cc" type="number" inputmode="numeric" step="100" min="0" value="9998"></span>
-      </label>
     </div>
     <div class="calc-out">
       <p class="calc-head">Estimated monthly payment</p>
@@ -624,6 +721,23 @@ footer a{color:#a0aec0}
         <div><dt>Closing costs</dt><dd class="out-cc">$0</dd></div>
         <div><dt>Seller concessions</dt><dd class="out-conc">−$0</dd></div>
         <div class="total"><dt>Estimated cash to close</dt><dd class="out-cash">$0</dd></div>
+      </dl>
+      <button type="button" class="cc-toggle" aria-expanded="false">See the closing-cost breakdown</button>
+      <dl class="lines cc-lines" hidden>
+        <div><dt>NH transfer tax (buyer's share)</dt><dd class="cc-transfer">$0</dd></div>
+        <div><dt>Lender's title policy</dt><dd class="cc-lender-title">$0</dd></div>
+        <div><dt>Owner's title policy (optional)</dt><dd class="cc-owner-title">$0</dd></div>
+        <div><dt>Appraisal (FHA)</dt><dd>$660</dd></div>
+        <div><dt>Credit report</dt><dd>$132</dd></div>
+        <div><dt>Underwriting fee</dt><dd>$1,895</dd></div>
+        <div><dt>Settlement / closing fee</dt><dd>$700</dd></div>
+        <div><dt>Title search &amp; examination</dt><dd>$250</dd></div>
+        <div><dt>Closing protection letter</dt><dd>$25</dd></div>
+        <div><dt>Recording fees</dt><dd>$165</dd></div>
+        <div><dt>Flood certification</dt><dd>$10</dd></div>
+        <div><dt>Tax service</dt><dd>$85</dd></div>
+        <div><dt>MERS registration</dt><dd>$25</dd></div>
+        <div class="total"><dt>Closing costs total</dt><dd class="cc-total">$0</dd></div>
       </dl>
       <p class="conc-note" hidden>Concessions can only cover closing costs — they can't reduce your down payment.</p>
       <p class="calc-note">Loan details: base loan <span class="out-base">$0</span> + financed upfront mortgage insurance <span class="out-ufmip">$0</span> = total loan <span class="out-loan">$0</span>. FHA caps seller concessions at 6% of the price. These are estimates to help you compare homes — talk to Dan for exact figures.</p>
@@ -670,9 +784,6 @@ footer a{color:#a0aec0}
       <label>Insurance / month
         <span class="in-wrap"><span class="in-prefix">$</span><input class="in-ins" type="number" inputmode="numeric" step="5" min="0" value="175"></span>
       </label>
-      <label>Closing costs (estimate)
-        <span class="in-wrap"><span class="in-prefix">$</span><input class="in-cc" type="number" inputmode="numeric" step="100" min="0" value="9998"></span>
-      </label>
     </div>
     <div class="calc-out">
       <p class="calc-head">Estimated monthly payment</p>
@@ -689,6 +800,23 @@ footer a{color:#a0aec0}
         <div><dt>Closing costs</dt><dd class="out-cc">$0</dd></div>
         <div><dt>Seller concessions</dt><dd class="out-conc">−$0</dd></div>
         <div class="total"><dt>Estimated cash to close</dt><dd class="out-cash">$0</dd></div>
+      </dl>
+      <button type="button" class="cc-toggle" aria-expanded="false">See the closing-cost breakdown</button>
+      <dl class="lines cc-lines" hidden>
+        <div><dt>NH transfer tax (buyer's share)</dt><dd class="cc-transfer">$0</dd></div>
+        <div><dt>Lender's title policy</dt><dd class="cc-lender-title">$0</dd></div>
+        <div><dt>Owner's title policy (optional)</dt><dd class="cc-owner-title">$0</dd></div>
+        <div><dt>Appraisal (FHA)</dt><dd>$660</dd></div>
+        <div><dt>Credit report</dt><dd>$132</dd></div>
+        <div><dt>Underwriting fee</dt><dd>$1,895</dd></div>
+        <div><dt>Settlement / closing fee</dt><dd>$700</dd></div>
+        <div><dt>Title search &amp; examination</dt><dd>$250</dd></div>
+        <div><dt>Closing protection letter</dt><dd>$25</dd></div>
+        <div><dt>Recording fees</dt><dd>$165</dd></div>
+        <div><dt>Flood certification</dt><dd>$10</dd></div>
+        <div><dt>Tax service</dt><dd>$85</dd></div>
+        <div><dt>MERS registration</dt><dd>$25</dd></div>
+        <div class="total"><dt>Closing costs total</dt><dd class="cc-total">$0</dd></div>
       </dl>
       <p class="conc-note" hidden>Concessions can only cover closing costs — they can't reduce your down payment.</p>
       <p class="calc-note">Loan details: base loan <span class="out-base">$0</span> + financed upfront mortgage insurance <span class="out-ufmip">$0</span> = total loan <span class="out-loan">$0</span>. FHA caps seller concessions at 6% of the price. These are estimates to help you compare homes — talk to Dan for exact figures.</p>
@@ -735,9 +863,6 @@ footer a{color:#a0aec0}
       <label>Insurance / month
         <span class="in-wrap"><span class="in-prefix">$</span><input class="in-ins" type="number" inputmode="numeric" step="5" min="0" value="175"></span>
       </label>
-      <label>Closing costs (estimate)
-        <span class="in-wrap"><span class="in-prefix">$</span><input class="in-cc" type="number" inputmode="numeric" step="100" min="0" value="10000"></span>
-      </label>
     </div>
     <div class="calc-out">
       <p class="calc-head">Estimated monthly payment</p>
@@ -754,6 +879,23 @@ footer a{color:#a0aec0}
         <div><dt>Closing costs</dt><dd class="out-cc">$0</dd></div>
         <div><dt>Seller concessions</dt><dd class="out-conc">−$0</dd></div>
         <div class="total"><dt>Estimated cash to close</dt><dd class="out-cash">$0</dd></div>
+      </dl>
+      <button type="button" class="cc-toggle" aria-expanded="false">See the closing-cost breakdown</button>
+      <dl class="lines cc-lines" hidden>
+        <div><dt>NH transfer tax (buyer's share)</dt><dd class="cc-transfer">$0</dd></div>
+        <div><dt>Lender's title policy</dt><dd class="cc-lender-title">$0</dd></div>
+        <div><dt>Owner's title policy (optional)</dt><dd class="cc-owner-title">$0</dd></div>
+        <div><dt>Appraisal (FHA)</dt><dd>$660</dd></div>
+        <div><dt>Credit report</dt><dd>$132</dd></div>
+        <div><dt>Underwriting fee</dt><dd>$1,895</dd></div>
+        <div><dt>Settlement / closing fee</dt><dd>$700</dd></div>
+        <div><dt>Title search &amp; examination</dt><dd>$250</dd></div>
+        <div><dt>Closing protection letter</dt><dd>$25</dd></div>
+        <div><dt>Recording fees</dt><dd>$165</dd></div>
+        <div><dt>Flood certification</dt><dd>$10</dd></div>
+        <div><dt>Tax service</dt><dd>$85</dd></div>
+        <div><dt>MERS registration</dt><dd>$25</dd></div>
+        <div class="total"><dt>Closing costs total</dt><dd class="cc-total">$0</dd></div>
       </dl>
       <p class="conc-note" hidden>Concessions can only cover closing costs — they can't reduce your down payment.</p>
       <p class="calc-note">Loan details: base loan <span class="out-base">$0</span> + financed upfront mortgage insurance <span class="out-ufmip">$0</span> = total loan <span class="out-loan">$0</span>. FHA caps seller concessions at 6% of the price. These are estimates to help you compare homes — talk to Dan for exact figures.</p>
@@ -838,8 +980,26 @@ footer a{color:#a0aec0}
   // down payment itself; the breakdown shows the APPLIED
   // amount, with a plain-language note when the entered
   // concession exceeds the closing costs).
-  // Every figure is an estimate with its own line — never a
-  // bare total.
+  // Closing costs are an ITEMIZED New Hampshire estimate
+  // (Dan, Dec 2, 2026 — modeled on the final Closing
+  // Disclosures in his closed NH files), computed per home,
+  // never a typed plug: NH transfer tax at the buyer's 0.75%
+  // share of price, lender's title policy at 0.25% of the
+  // base loan, owner's title policy (optional) at 0.09% of
+  // price, plus fixed lines — appraisal (FHA) $660, credit
+  // report $132, underwriting $1,895 (processing is bundled
+  // into it on every CD — no separate line), settlement /
+  // closing fee $700, title search & examination $250,
+  // closing protection letter $25, recording fees $165,
+  // flood certification $10, tax service $85, MERS
+  // registration $25 (fixed lines sum to $3,947). Origination
+  // / broker comp is $0 borrower-paid (Dan's files are
+  // typically lender-paid), so no origination line. Prepaids
+  // and escrow reserves stay out of the total. The itemized
+  // total is what the concession cap applies against, and
+  // the "See the closing-cost breakdown" list shows each
+  // line. Every figure is an estimate with its own line —
+  // never a bare total.
   function money(n){
     var neg=n<0;var v=Math.abs(Math.round(n));
     return (neg?'-$':'$')+v.toString().replace(/B(?=(d{3})+(?!d))/g,',');
@@ -857,9 +1017,12 @@ footer a{color:#a0aec0}
     if(conc>6){conc=6;var ci=card.querySelector('.in-conc');if(ci)ci.value='6';}
     var tax=num(card.querySelector('.in-tax'),0);
     var ins=num(card.querySelector('.in-ins'),175);
-    var cc=num(card.querySelector('.in-cc'),0);
     var down=price*0.035;
     var base=price-down;
+    var ccTransfer=price*0.0075;
+    var ccLenderTitle=base*0.0025;
+    var ccOwnerTitle=price*0.0009;
+    var cc=ccTransfer+ccLenderTitle+ccOwnerTitle+3947;
     var ufmip=base*0.0175;
     var loan=base+ufmip;
     var r=rate/100/12;
@@ -876,6 +1039,10 @@ footer a{color:#a0aec0}
     set('.out-monthly',money(pi+tax+ins+mip));
     set('.out-down',money(down));
     set('.out-cc',money(cc));
+    set('.cc-transfer',money(ccTransfer));
+    set('.cc-lender-title',money(ccLenderTitle));
+    set('.cc-owner-title',money(ccOwnerTitle));
+    set('.cc-total',money(cc));
     set('.out-conc','−'+money(concApplied));
     set('.out-cash',money(down+cc-concApplied));
     var concNote=card.querySelector('.conc-note');
@@ -897,6 +1064,16 @@ footer a{color:#a0aec0}
     panel.querySelectorAll('input').forEach(function(input){
       input.addEventListener('input',function(){recalc(card);});
     });
+    var ccToggle=card.querySelector('.cc-toggle');
+    var ccLines=card.querySelector('.cc-lines');
+    if(ccToggle&&ccLines){
+      ccToggle.addEventListener('click',function(){
+        var open=ccLines.hidden;
+        ccLines.hidden=!open;
+        ccToggle.setAttribute('aria-expanded',open?'true':'false');
+        ccToggle.textContent=open?'Hide the closing-cost breakdown':'See the closing-cost breakdown';
+      });
+    }
   });
   // Listing-sheet extras (Dan, Dec 1, 2026): the description's
   // Read more unclamps the listing agent's remarks; "More about

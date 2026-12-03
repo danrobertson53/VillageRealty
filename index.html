@@ -981,7 +981,7 @@
 
         .guide-card p:last-child { margin-bottom: 0; }
 
-        /* Reviews Section */
+        /* Reviews Section */ .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:left;}.review-card{background-color:var(--white);border:1px solid var(--border-light);border-top:4px solid var(--gold);border-radius:12px;padding:30px 28px;box-shadow:0 10px 25px rgba(0,0,0,0.05);display:flex;flex-direction:column;gap:16px;}.review-stars{color:var(--gold);font-size:1.25rem;letter-spacing:3px;line-height:1;}.review-stars .star-off{color:#ddd;}.review-quote{font-family:'Georgia','Times New Roman',serif;font-size:1.1rem;line-height:1.7;color:var(--dark-brown);margin:0;flex:1;}.review-quote::before{content:'\201C';color:var(--gold);font-size:2.2rem;line-height:0;vertical-align:-0.35em;margin-right:2px;}.review-attribution{border-top:1px solid var(--border-light);padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}.review-name{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;font-weight:700;color:var(--navy);font-size:0.95rem;}.review-town{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;color:var(--text-light);font-size:0.85rem;}
         #reviews {
             background-color: var(--white);
             padding-top: 80px;
@@ -1769,20 +1769,20 @@
         </div>
     </section>
 
-    <!-- REVIEW SECTION HIDDEN Nov 24, 2026 (Dan) — hidden until ample approved reviews exist. Remove this comment wrapper to restore. -->
-    <!--
+    
+    
     <section id="reviews">
         <div class="container fade-in-section">
             <div class="accent-line"></div>
             <h2 class="section-title">Client Reviews</h2>
 
-            <div class="reviews-empty">
-                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                <p>Reviews from recent clients will appear here &mdash; Dan invites clients to share their experience after closing.</p>
+            <div class="reviews-grid">
+                <article class="review-card"><div class="review-stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote class="review-quote">Amazing. The task of selling a condo unit can be taxing. Dan helped greatly and made the whole process stress free. Highly recommend.</blockquote><div class="review-attribution"><div><span class="review-name">Barbara</span><br><span class="review-town">Hooksett, NH</span></div></div></article>
+                
             </div>
         </div>
     </section>
-    -->
+    
 
     <!-- Financing Section -->
     <section id="financing">
